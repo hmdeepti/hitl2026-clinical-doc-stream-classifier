@@ -86,7 +86,7 @@ fig.tight_layout(); save(fig, "01_data_overview")
 print("rare types (≤ 8 documents):", list(cnt[cnt <= 8].index))
 """)
 md(r"""
-**What we see:** the types are very unbalanced (73 discharge summaries vs. 3 care plan summaries), so we always report **macro-F1** (every type counts equally) next to accuracy. 11 of the 22 types belong to one of the three look-alike families that Part 5 identifies.
+**What we see:** the types are very unbalanced (45 EEG reports vs. 2 CT head reports; 7 types have 8 documents or fewer), so we always report **macro-F1** (every type counts equally) next to accuracy. 11 of the 22 types belong to one of the three look-alike families that Part 5 identifies.
 """)
 
 # =============================================================================
