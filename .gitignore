@@ -1,0 +1,8 @@
+# data and derived data are not redistributed (see data/README.md)
+data/*
+!data/README.md
+resources
+cache/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
