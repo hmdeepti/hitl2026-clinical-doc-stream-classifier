@@ -1,6 +1,6 @@
 # Clinical Document Stream Classifier — HITL ML 2026
 
-**Human-in-the-Loop Machine Learning (Dr.-Ing. Marcos Baez), Hochschule Bielefeld, WS 2026/27**
+**Human-in-the-Loop Machine Learning, Hochschule Bielefeld, WS 2026/27**
 
 **Team:** Deepti Hegde Mahabaleshwar · Goutam Ravi Dubashi
 
