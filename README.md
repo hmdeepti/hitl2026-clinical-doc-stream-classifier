@@ -6,13 +6,53 @@
 
 A hospital receives scanned and digital PDF bundles: one bundle per patient, many clinical documents back to back, in German and English. The system (1) splits a bundle into its documents, (2) assigns each document one of 22 types, and (3) sends to a human what the model cannot decide reliably. The project studies where human effort is worth most: in labelling (active learning), in reviewing (triage), and in resolving label conflicts.
 
-## Deliverables
+## For the reviewer: where to look
 
-| # | Deliverable | Main notebook |
+There are **two notebooks to read**. Both are committed **with all outputs**, so nothing has to be run.
+
+```text
+hitl2026-clinical-doc-stream-classifier/
+├── README.md                          ← this file
+├── active_learning/
+│   ├── experiments.ipynb              ← (1) MAIN NOTEBOOK — Deliverable 1: Active Learning
+│   └── results/                       result tables (*.csv) and all figures (figures/*.svg)
+└── notebooks/
+    ├── storyboard.ipynb               ← (2) PROJECT STORYBOARD — how we got here and why
+    └── baseline.ipynb                 the original baseline notebook (for reference only)
+```
+
+### (1) Main notebook — Deliverable 1: [`active_learning/experiments.ipynb`](active_learning/experiments.ipynb)
+
+All Active Learning experiments, results and conclusions are in this one notebook. What to look at:
+
+| Section | What you will see |
+|---|---|
+| **Top of the notebook** | The question, the answer in one paragraph, and a summary table of all results |
+| **1. Why active learning matters for this data** | Why the *choice* of what to label matters here: rare types, unequal cost per bundle, look-alike families |
+| **2. Experimental setup** | Dataset, model, the four strategies, start set, budget, oracle, metric, 25 paired runs — and a check that all strategies ran under identical conditions |
+| **3. Do uncertainty, diversity and representativeness beat random? (E1)** | **The required comparison:** learning curves with mean and 95 % band over 25 runs, the paired per-run differences with Wilcoxon tests, and the variance decomposition (fold vs strategy vs seed) |
+| **4. The budget scoreboard** | Same budget → how much better; same quality → how much cheaper, counted in bundles **and in pages**; best strategy for small / medium / large labelling budgets |
+| **5. Acquisition functions and combinations (E2)** | Margin vs least confidence vs entropy, and combined strategies (VL05) |
+| **6. What does each strategy actually buy? (E4)** | Types discovered, rare-type and safety-critical recall, type mix of the labelled sets |
+| **7. Are we fooling ourselves? (E5–E8)** | **Does our feature engineering bias the learning curves?** (plain vs fair vs hand-written rules), cold start, batch size, word vs layout representation |
+| **8. The hospital view (E9–E14, E16)** | Cost-aware selection, label conflicts between annotators, noisy annotators, when to stop labelling, pool vs stream, a second scanner / hospital |
+| **9. Hidden factors (E15)** | Calibration, class weights, choice of metric, reuse of labels by another model, labelling unit, sampling bias |
+| **10.–12. Discussion, policy, limitations and conclusions** | What the results mean, a labelling policy for a hospital, and the limits of the study |
+
+### (2) Project storyboard: [`notebooks/storyboard.ipynb`](notebooks/storyboard.ipynb)
+
+Please also look at the storyboard. It explains the decisions that the Active Learning setup is built on (try → measure → find the root cause → fix it or route it to a human):
+
+| Section | What you will see | Why it matters for Deliverable 1 |
 |---|---|---|
-| 1 | **Active learning:** random vs uncertainty vs diversity vs representative sampling, plus budget, cost, label-noise, stream and hidden-factor analyses | [`active_learning/experiments.ipynb`](active_learning/experiments.ipynb) |
-| – | Project storyboard: baseline → OCR study → error analysis → look-alike families → Kind A/B → overfitting check → human-in-the-loop system | [`notebooks/storyboard.ipynb`](notebooks/storyboard.ipynb) |
-| – | Baseline pipeline (OCR, segmentation, classification, review rules) | [`notebooks/baseline.ipynb`](notebooks/baseline.ipynb) |
+| **1.–2. Data and measurement** | 22 unbalanced types, 5-fold cross-validation by patient bundle | The same 5 folds are used in every AL run |
+| **3. Why was the baseline unsure of everything?** | With C = 1 every probability was ≤ 0.48; C = 10 fixes it (72.0 % → 76.9 %) | Uncertainty sampling only works with meaningful probabilities |
+| **4. Is bad OCR the cause?** | OCR improved from 79 % to 99 % correct words, accuracy did not change | Scan quality is not the error source |
+| **5. Where do the errors come from?** | Errors sit in 3 look-alike families (family correct 97 %, exact type 77 %) | This is where uncertainty sampling should look |
+| **6. Who should the human check?** | Model uncertainty finds the risky documents, readability does not | Same signal as uncertainty sampling |
+| **7.–8. Fixing Kind A and the overfitting check** | Specialist + rules → 84.0 %; every fold improves; rules mined only from training folds give 82.3 % | Why the hand-written rules are kept **out** of the AL comparison |
+| **10. Kind B** | Identical documents with different labels found by text + layout + image similarity and confident learning | Label conflicts = annotator disagreement; tested again in AL experiment E10 |
+| **11. The human-in-the-loop system** | 84.0 % automatic, 98.6 % with one third of documents checked by a human | The overall system the AL work feeds into |
 
 ## Deliverable 1 — key results
 
