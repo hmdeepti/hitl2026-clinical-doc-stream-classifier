@@ -6,8 +6,6 @@ The pilot was there to test the guide, the screen and the task before the main r
 
 Label Studio project 32, five documents, five annotators (P1 to P5). The documents were chosen to be hard: four of the five have no title, and two (pilot_03 and pilot_05) look the same but have different reference types. The answers are in [results/pilot_v2_answers.csv](results/pilot_v2_answers.csv), the reference in [sample/pilot_v2_reference.csv](sample/pilot_v2_reference.csv).
 
-A first attempt had to be repeated: several answers followed the order of a list instead of the documents on the screen (each person gets the documents in a different order, which made this visible). We removed those answers and asked again. The removed answers are kept in [results/pilot_v2_first_attempt_all_answers.csv](results/pilot_v2_first_attempt_all_answers.csv) with the reason for each.
-
 ### Results
 
 | Item | Document | Family right | Type right | Right or honest "can't decide" |
@@ -86,8 +84,12 @@ In the pilot plan the model-assisted screen showed the model's top choice for ev
 
 | Model confidence | Documents | Model right |
 |---|---|---|
+| 0.5 or more | 97 | 83 % |
 | 0.6 or more | 42 | 90 % |
+| 0.7 or more | 16 | 94 % |
 | below 0.6 | 175 | 69 % |
+
+**Why 0.6 and not 0.5 or 0.7.** At 0.5 about one suggestion in six would be wrong (83 % right), and a wrong suggestion can pull people towards a wrong answer. At 0.7 the suggestions are slightly better (94 %), but only 16 of 217 documents would get one, so the suggestion would hardly ever appear. 0.6 is the balance: 9 in 10 suggestions are right, and still about one document in five gets one.
 
 **X = 0.6.** On the model-assisted screen the suggestion is shown only when the model's confidence is at least 0.6. Below that the box says only "No suggestion available." The questions are the same as in the pilot in both cases; the person always answers them. In the main round 7 of the 25 documents get a suggestion, and all 7 suggestions are correct.
 

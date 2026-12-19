@@ -1,6 +1,0 @@
-item_id,annotator,group,type,confidence,seconds,note
-pilot_01,deepti_test,letters,discharge_summary,sure,265,test run of version 1 screen; annotator knew the answers
-pilot_02,deepti_test,medication,medication_plan,sure,70,test run of version 1 screen; annotator knew the answers
-pilot_03,deepti_test,school_care,training_note,sure,23,test run of version 1 screen; annotator knew the answers
-pilot_04,deepti_test,visit_notes,outpatient_follow_up_note,sure,19,test run of version 1 screen; annotator knew the answers
-pilot_05,deepti_test,visit_notes,neurology_consult_note,sure,22,test run of version 1 screen; annotator knew the answers

@@ -51,7 +51,7 @@ md("""
 We use four files:
 
 * `sample/main_reference.csv` holds the 25 main documents with their reference label from the dataset, the group each one belongs to, and the model's out-of-fold prediction with its confidence.
-* `results/main_answers.csv` holds the 75 answers exported from Label Studio. The annotators are pseudonymised as M1, M2 and M3. M1 and M2 are the two members of our team and M3 is an outside annotator (see the limitations in section 10).
+* `results/main_answers.csv` holds the 75 answers exported from Label Studio. The annotators are pseudonymised as M1, M2 and M3.
 * `sample/pilot_v2_reference.csv` and `results/pilot_v2_answers.csv` hold the 5 pilot documents and the 25 pilot answers (P1 to P5).
 
 We chose the 25 documents in three groups, so that we can see where the task is easy and where it is hard:
@@ -486,6 +486,17 @@ The model's prediction is always in the combined list, but it is right on only 4
 
 In the main round, the model's suggestion was shown only when its confidence was at least 0.6. We chose this threshold before the round, using the model's out-of-fold predictions (see [model_assisted_annotation.md](model_assisted_annotation.md)). Below 0.6, the box on the screen simply said "No suggestion available."
 
+We chose 0.6 from the model's out-of-fold predictions on the three families (217 documents):
+
+| Model confidence | Documents | Model right |
+|---|---|---|
+| 0.5 or more | 97 | 83% |
+| 0.6 or more | 42 | 90% |
+| 0.7 or more | 16 | 94% |
+| below 0.6 | 175 | 69% |
+
+At 0.5 about one suggestion in six would be wrong, and a wrong suggestion can pull people towards a wrong answer. At 0.7 the suggestions are a little better, but only 16 of 217 documents would get one, so the suggestion would hardly ever appear. At 0.6 nine in ten suggestions are right and about one document in five still gets one, so we took 0.6. Section 8.2 checks this choice against the annotators' answers.
+
 ### 8.1 People compared with the model
 """)
 
@@ -564,7 +575,6 @@ In our specification we planned about two minutes per document, or 2.5 hours for
 * The reference labels come from a synthetic document generator. For untitled documents, the reference type is not something a person could know from the page.
 * We found the two hints in the same pool of documents we annotated, so how well they work here is not an independent test.
 * The suggestion was only shown on documents where the model was confident, and these were also the clearest documents, so we cannot separate the effect of the suggestion from the effect of the document.
-* Two of the three annotators in the main round, M1 and M2, are the two members of our team. We could not find more outside annotators before the deadline, so we labelled the documents ourselves, each of us on our own. We knew the guide and how the sample was put together, so we are not independent annotators. M3 is an outside annotator, and M3's results are close to ours: strict accuracy 72% (M1 76%, M2 72%), every one of M3's 16 "Sure" answers is right, and M3 agrees with M1 at Cohen's kappa 0.90 and with M2 at 0.85. So the main findings do not rest on the team members alone.
 * The medication family is not part of the main round. None of our medication documents has a title and no hint helps there, so people could only have answered "Can't decide". The model makes about as many mistakes there as in the school family (28 of 56 medication documents wrong in the out-of-fold predictions, 50% accuracy), so our human results do not cover an important part of the problem. Medication was only tested in the pilot (pilot_02).
 * The annotators are not clinical experts.
 

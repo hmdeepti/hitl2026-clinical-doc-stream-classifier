@@ -28,6 +28,6 @@ The main round was rebuilt after the pilot (reasons in [../pilot_to_main_changes
 
 **Model predictions and suggestions.** Each document has the out-of-fold prediction of our best system (`results/oof_predictions_best.csv`): the document was predicted by a model that never saw it in training. On the main screen the suggestion is shown only when the model's confidence is at least 0.6 (threshold X). That is the case for 7 documents, and all 7 suggestions are correct. The other 18 show "No suggestion available." The model is wrong on 5 of the 25 documents, all of them below the threshold.
 
-**One project for everyone.** All three annotators label all 25 documents in project 34 (link: https://labelstudio.marcosbaez.com/projects/34/). Project 33 (on your own) and the half A / half B split were planned for a crossover comparison but are not used; the `half` column in the answer key is kept only for reference. The order is shuffled (seed 7).
+**One project for everyone.** All three annotators label all 25 documents in project 34 (link: https://labelstudio.marcosbaez.com/projects/34/). The `half` column in the answer key is not used. The order is shuffled (seed 7).
 
 **Columns in `main_reference.csv`.** `group`, `role` (control or test), `document_type` (reference), `expected_answer` (the exact type, or "can't decide, seizure action plan form not ticked" for hint documents), `has_title`, `has_carer_panel`, `has_patient_grid`, `model_pred`, `model_conf`, `model_margin`, `suggestion_shown` and the exact `suggestion_text` shown on screen.
