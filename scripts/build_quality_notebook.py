@@ -51,7 +51,7 @@ md("""
 We use four files:
 
 * `sample/main_reference.csv` holds the 25 main documents with their reference label from the dataset, the group each one belongs to, and the model's out-of-fold prediction with its confidence.
-* `results/main_answers.csv` holds the 75 answers exported from Label Studio. The annotators are pseudonymised as M1, M2 and M3.
+* `results/main_answers.csv` holds the 75 answers exported from Label Studio. The annotators are pseudonymised as M1, M2 and M3. M1 and M2 are the two members of our team and M3 is an outside annotator (see the limitations in section 10).
 * `sample/pilot_v2_reference.csv` and `results/pilot_v2_answers.csv` hold the 5 pilot documents and the 25 pilot answers (P1 to P5).
 
 We chose the 25 documents in three groups, so that we can see where the task is easy and where it is hard:
@@ -158,7 +158,7 @@ pd.crosstab(d["grp"], d["level"]).reindex(columns=["correct", "acceptable", "sof
 """)
 
 md("""
-The family step works well now. All 75 answers have the right family, while in the pilot it was 88%. The clearer family descriptions we added to the guide after the pilot seem to have fixed this.
+The family step works well now. All 75 answers have the right family, while in the pilot it was 88%. Two things helped here: the clearer family descriptions we added to the guide after the pilot, and leaving the medication family out of the main round, so that the family question became a choice between two families instead of three.
 
 Documents with a title are easy. All 24 answers on letters are right, and 24 of 27 on titled school documents. The three misses all belong to one document, main_24, which we look at in section 5.
 
@@ -171,7 +171,7 @@ code("""
 per_ann = acc_table(d, "annotator")
 per_ann["median seconds"] = d.groupby("annotator")["seconds"].median()
 per_ann["seizure plan ticked or chosen on the 8 untitled docs"] = d[d.hint].groupby("annotator")["sap_any"].sum()
-per_ann.style.format(pct)
+per_ann.style.format({**pct, "median seconds": "{:.0f}"})
 """)
 
 md("""
@@ -270,7 +270,7 @@ kept.rename(index=SHORT).to_frame().style.format("{:.0%}")
 """)
 
 md("""
-On average, the lists ticked by two people overlap by about two thirds. The tick counts show where the problem is. "School letter or care plan" is ticked in 79% of the untitled answers and "care plan summary" in 63%, but "training note" in only 46%. When the document really is a training note, it appears in the person's list in only 1 of 9 answers (11%). For care plan summaries this is 33% and for school letters 75%.
+On average, the lists ticked by two people overlap by about two thirds. The tick counts show where the problem is. "School letter or care plan" is ticked in 79% of the untitled answers and "care plan summary" in 62% (15 of 24), but "training note" in only 46%. When the document really is a training note, it appears in the person's list in only 1 of 9 answers (11%). For care plan summaries this is 33% and for school letters 75%.
 
 So the annotators are not just unsure. On untitled pages with a carer panel they consistently leave out the training note. We think the pilot taught them to connect training notes with the look of a seizure action plan form (the patient data grid, as on pilot_05), so a page with a carer panel and no grid does not look like a training note to them. The hint only rules out the seizure action plan form and says nothing about training notes, but people read more into it than it says.
 
@@ -328,6 +328,36 @@ Only one other titled document caused any hesitation. On main_17, an outpatient 
 
 code("""
 d[d.item_id == "main_24"][["annotator", "type", "candidates", "confidence", "difficulty", "comment"]]
+""")
+
+md("""
+### What the annotators said made it hard
+
+After the pilot we added the option "Nothing, it was easy" to the question "Did anything make it hard?", because in the pilot people ticked "Something else" when a document was simply easy. The table counts every ticked reason in the main round by group, next to the pilot.
+""")
+
+code("""
+REASON = {"nothing": "Nothing, it was easy", "no_title": "No title", "conflicting_clues": "Conflicting clues",
+          "language": "German word", "bad_scan": "Bad scan", "missing_pages": "Missing pages",
+          "other": "Something else", "none_ticked": "(no box ticked)"}
+
+def reasons(df):
+    return df.assign(reason=df["difficulty"].replace("", "none_ticked").str.split()).explode("reason")
+
+main_r = reasons(d)
+tab = pd.crosstab(main_r["reason"], main_r["grp"])
+tab["main, all 75 answers"] = tab.sum(axis=1)
+tab = tab.join(reasons(pilot)["reason"].value_counts().rename("pilot, all 25 answers"), how="outer").fillna(0).astype(int)
+tab = tab.reindex([r for r in REASON if r in tab.index])
+tab.index = tab.index.map(REASON)
+display(tab)
+print("Documents where 'No title' was ticked:", ", ".join(sorted(main_r.loc[main_r.reason == "no_title", "item_id"].unique())))
+""")
+
+md("""
+The change worked. In the main round nobody ticked "Something else" (once in the pilot), while "Nothing, it was easy" was ticked 34 times, almost always on letters and titled school documents. Nobody ticked "German word" either, compared with 6 times in the pilot, so the picture guide and the word list seem to have been enough.
+
+"No title" was ticked 20 times: 18 times on the untitled documents and twice on main_24, the document whose title people missed. It was never ticked on any other titled document, so people used it exactly where it belongs. "Conflicting clues" also sits mostly on the untitled documents (10 of 13). 19 answers left the question empty, 16 of them on titled documents.
 """)
 
 md("""
@@ -494,7 +524,7 @@ agg["people agree with model"] = agg["majority"] == agg["model_pred"]
 rows = []
 for x in [0.4, 0.5, 0.6, 0.7]:
     above, below = agg[agg.model_conf >= x], agg[agg.model_conf < x]
-    rows.append({"X": x, "docs above": len(above), "model right above": above["model right"].mean(),
+    rows.append({"X": f"{x:.1f}", "docs above": len(above), "model right above": above["model right"].mean(),
                  "people's majority agrees above": above["people agree with model"].mean(),
                  "docs below": len(below), "model right below": below["model right"].mean()})
 display(pd.DataFrame(rows).set_index("X").style.format("{:.0%}", subset=["model right above", "people's majority agrees above", "model right below"]))
@@ -508,7 +538,7 @@ With a threshold of 0.6, the model is right on all 7 documents above it, and the
 """)
 
 code("""
-t = d.groupby("grp")["seconds"].agg(["median", "mean"]).round(0)
+t = d.groupby("grp")["seconds"].agg(["median", "mean"]).round(0).astype(int)
 display(t)
 print("Total time per annotator (hours):", (d.groupby("annotator")["seconds"].sum() / 3600).round(2).to_dict())
 print(f"Effort N*k*t/3600 with N=25, k=3 and the median t={d.seconds.median():.0f} s: {25*3*d.seconds.median()/3600:.1f} hours")
@@ -534,6 +564,8 @@ In our specification we planned about two minutes per document, or 2.5 hours for
 * The reference labels come from a synthetic document generator. For untitled documents, the reference type is not something a person could know from the page.
 * We found the two hints in the same pool of documents we annotated, so how well they work here is not an independent test.
 * The suggestion was only shown on documents where the model was confident, and these were also the clearest documents, so we cannot separate the effect of the suggestion from the effect of the document.
+* Two of the three annotators in the main round, M1 and M2, are the two members of our team. We could not find more outside annotators before the deadline, so we labelled the documents ourselves, each of us on our own. We knew the guide and how the sample was put together, so we are not independent annotators. M3 is an outside annotator, and M3's results are close to ours: strict accuracy 72% (M1 76%, M2 72%), every one of M3's 16 "Sure" answers is right, and M3 agrees with M1 at Cohen's kappa 0.90 and with M2 at 0.85. So the main findings do not rest on the team members alone.
+* The medication family is not part of the main round. None of our medication documents has a title and no hint helps there, so people could only have answered "Can't decide". The model makes about as many mistakes there as in the school family (28 of 56 medication documents wrong in the out-of-fold predictions, 50% accuracy), so our human results do not cover an important part of the problem. Medication was only tested in the pilot (pilot_02).
 * The annotators are not clinical experts.
 
 ### Proposed improvements

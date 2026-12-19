@@ -72,7 +72,7 @@ A borderline case is a training note without a title that has the PATIENTENDATEN
 
 ### 7. Who should annotate
 
-The annotators are fellow students and friends: trained non-experts, not doctors, and most of them do not read German. We think this is realistic, because in a hospital this sorting is done by documentation staff and the type depends on form, not on medical knowledge. To bring them close to an expert, the two-page guide gives one or two unique clues per type, pictures of the clues, and the meaning of every German word they need. We wrote these clues by comparing the titles, headings and layout of every type with the other types of its family.
+The annotators are fellow students and friends: trained non-experts, not doctors, and most of them do not read German. In the main round we could not find enough outside annotators in time, so the two of us labelled the documents as well, each on our own, together with one outside annotator (see the limitations in the quality notebook). We think this is realistic, because in a hospital this sorting is done by documentation staff and the type depends on form, not on medical knowledge. To bring them close to an expert, the two-page guide gives one or two unique clues per type, pictures of the clues, and the meaning of every German word they need. We wrote these clues by comparing the titles, headings and layout of every type with the other types of its family.
 
 The pilot uses five annotators and the main round three. Neither of us annotates: we know the answers. Answers are stored under codes (A1, A2 and so on), not names.
 
