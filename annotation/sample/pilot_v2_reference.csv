@@ -1,0 +1,6 @@
+item_id,bundle_id,document_id,family,document_type,n_pages,why_chosen
+pilot_01,bundle_000024,d000002,letters,follow_up_letter,4,title (Betreff)
+pilot_02,bundle_000045,d000005,medication,medication_plan,2,no title
+pilot_03,bundle_000049,d000005,school,seizure_action_plan_form,1,"no title, grid and signature"
+pilot_04,bundle_000008,d000003,letters,outpatient_follow_up_note,2,"no Betreff, visit headings"
+pilot_05,bundle_000060,d000004,school,training_note,1,"no title, looks like a seizure action plan"

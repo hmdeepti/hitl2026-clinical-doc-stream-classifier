@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Annotation Design Canvas - Clinical document type</title>
+<style>
+  @page { size: 297mm 210mm; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1f2d3d; }
+  .page { width: 297mm; height: 210mm; padding: 8mm 10mm 7mm; position: relative; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .kicker { font-size: 8pt; letter-spacing: .12em; font-weight: bold; color: #1d4f63; }
+  h1 { margin: 2px 0 0; font-size: 18pt; }
+  .right { text-align: right; }
+  .right .phase { margin-top: 8px; }
+  .sub { font-size: 8.5pt; color: #3d5466; margin: 5px 0 3px; }
+  .meta { display: flex; align-items: flex-end; gap: 14px; font-size: 8.5pt; color: #3d5466; padding-bottom: 6px; border-bottom: 1px solid #1f2d3d; }
+  .meta span.v { display: inline-block; min-width: 62mm; border-bottom: 1px solid #9fb3c0; color: #1d4f63; font-size: 9pt; padding: 0 3px 1px; }
+  .badge { margin-left: auto; border: 1px solid #1d4f63; border-radius: 12px; padding: 3px 12px; font-size: 7.5pt; font-weight: bold; color: #1d4f63; letter-spacing: .04em; }
+  .grid { display: grid; gap: 2.6mm; margin-top: 2.6mm; }
+  .box { border: 1px solid #8fb0c2; border-radius: 7px; padding: 2.2mm 3.5mm; font-size: 7.6pt; line-height: 1.3; }
+  .box h2 { font-size: 9.5pt; margin: 0 0 1.2mm; }
+  .box h2 b { color: #1d4f63; margin-right: 8px; }
+  .q { color: #3d5466; margin: 0; }
+  .hint { color: #6b7f8e; font-size: 6.6pt; margin: 0 0 1mm; }
+  .box p { margin: 0 0 1.2mm; }
+  .box ul, .box ol { margin: 0 0 1.2mm; padding-left: 4.5mm; }
+  .box li { margin-bottom: .4mm; }
+  table.t { border-collapse: collapse; width: 100%; font-size: 7pt; margin-bottom: 1.2mm; }
+  table.t td { border-top: 1px solid #dbe5ec; padding: 1px 3px; vertical-align: top; }
+  table.t td:first-child { font-weight: bold; white-space: nowrap; width: 24mm; }
+  .foot { position: absolute; left: 10mm; right: 10mm; bottom: 4.5mm; display: flex; justify-content: space-between; font-size: 7pt; color: #6b7f8e; }
+  /* interface sketch */
+  .sketch { border: 1px dashed #9fb3c0; border-radius: 6px; padding: 2.5mm; margin-top: 2mm; }
+  .sk-head { display: flex; justify-content: space-between; font-size: 7.4pt; font-weight: bold; border-bottom: 1px solid #dbe5ec; padding-bottom: 1.5mm; margin-bottom: 2mm; }
+  .sk-head span:last-child { font-weight: normal; color: #3d5466; }
+  .sk-body { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; }
+  .panel { border: 1px solid #b9ccd8; border-radius: 4px; padding: 2mm; font-size: 7.3pt; }
+  .panel b { display: block; margin-bottom: 1mm; }
+  .pager { font-size: 6.8pt; color: #3d5466; border: 1px solid #b9ccd8; border-radius: 3px; display: inline-block; padding: 0 4px; margin-bottom: 1.5mm; }
+  .docimg { height: 30mm; border: 1px solid #dbe5ec; background: repeating-linear-gradient(#fff 0 6px, #eef3f6 6px 7px); position: relative; }
+  .docimg div { position: absolute; top: 3mm; left: 3mm; right: 3mm; font-size: 6.6pt; background: #fff; border: 1px solid #b9ccd8; padding: 1px 3px; }
+  .tools { font-size: 6.6pt; color: #6b7f8e; margin-top: 1mm; }
+  .opt { margin: .3mm 0; }
+  .opt i { display: inline-block; width: 7px; height: 7px; border: 1px solid #3d5466; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .opt i.on { background: #3d5466; box-shadow: inset 0 0 0 1.5px #fff; }
+  .step2 { margin: .5mm 0 1mm 3mm; padding-left: 2mm; border-left: 2px solid #dbe5ec; }
+  .comment { border: 1px solid #b9ccd8; height: 5mm; border-radius: 3px; margin: .5mm 0 1.5mm; }
+  .btn { text-align: right; } .btn span { border: 1px solid #1d4f63; border-radius: 3px; padding: 1px 10px; font-weight: bold; font-size: 7pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .one h3 { font-size: 7.6pt; color: #3d5466; margin: .8mm 0 .5mm; }
+  .two h3 { font-size: 8.4pt; color: #3d5466; margin: 0 0 1mm; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="top">
+    <div>
+      <div class="kicker">HUMAN-IN-THE-LOOP MACHINE LEARNING · DELIVERABLE 2</div>
+      <h1>WHAT are we asking people to judge?</h1>
+    </div>
+    <div class="right">
+      <div class="kicker">ANNOTATION DESIGN CANVAS · 1 / 2</div>
+      <div class="kicker phase">EXPLORE &amp; DEFINE</div>
+    </div>
+  </div>
+  <p class="sub">Short notes from our annotation specification. The full text with all reasons is in annotation_specification.md.</p>
+  <div class="meta">Project <span class="v">Clinical Document Stream Classifier</span> Team <span class="v">Deepti Hegde Mahabaleshwar, Goutam Ravi Dubashi</span><span class="badge">Version 3 · Final, after the main round</span></div>
+
+  <div class="grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="box">
+      <h2><b>01</b>Application goal &amp; human contribution</h2>
+      <p class="q">What should your ML system do? What judgment or information do you need from a person?</p>
+      <p class="hint">Start from the application, not only the labels already in your dataset.</p>
+      <p><b>Goal:</b> A hospital receives a patient's paperwork as one long PDF. Our system sorts every document into a type. Our best model reaches 84.0 % accuracy, and most of its mistakes fall into three look-alike families: medication, school and care, letters and visit notes. Our plan sends exactly these to a person.</p>
+      <p><b>From people we need:</b> the family, the exact type, how sure they are, and, when they cannot decide, which types are still possible and why. This shows whether trained non-experts can do what the model fails at.</p>
+    </div>
+    <div class="box">
+      <h2><b>02</b>Target concept &amp; draft definition</h2>
+      <p class="q">What exactly are you trying to capture? How would you explain what counts?</p>
+      <p class="hint">A provisional one- or two-sentence definition is enough.</p>
+      <p><b>Document type:</b> the kind of document, recognised by what it is written for and how it looks: title, subject line ("Betreff"), section headings and layout.</p>
+      <p>It is not the patient's illness. Two documents can describe the same seizure and still be two different types.</p>
+      <p><b>Open question:</b> without a title, is the type visible on the page at all, or only guessable?</p>
+    </div>
+  </div>
+
+  <div class="grid" style="grid-template-columns: 0.85fr 1.15fr;">
+    <div class="box">
+      <h2><b>03</b>Annotation unit</h2>
+      <p class="q">What receives one annotation: whole item, span, region, field, pair or relation?</p>
+      <p class="hint">Why that unit? Would a different unit change the task?</p>
+      <p><b>One whole document with all its pages gets one type.</b> The type belongs to the document, not to a page. Page 2 of a letter usually has no title, so labelling single pages would create disagreement that says nothing about the document.</p>
+      <p>We do not ask where one document ends and the next starts. That is a separate task.</p>
+    </div>
+    <div class="box">
+      <h2><b>04</b>Response schema</h2>
+      <p class="q">Which labels or answer types can annotators submit? What do they mean?</p>
+      <p class="hint">One or many labels? Value, span, region, ranking or structured response? How much detail?</p>
+      <p><b>Two-step single choice:</b> family first, then the exact type (10 types).</p>
+      <table class="t">
+        <tr><td>Letters and visit notes</td><td>follow-up letter, MDT summary, outpatient follow-up note</td></tr>
+        <tr><td>Medication</td><td>medication plan, medication reconciliation, rescue medication plan</td></tr>
+        <tr><td>School and care</td><td>seizure action plan form, training note, school letter or care plan, care plan summary</td></tr>
+      </table>
+      <p><b>Exception answers:</b> "None of these / cannot tell the family"; "Can't decide between types" with tick boxes for the possible types; Sure / Not sure; "What made it hard?" tick boxes (no title, conflicting clues, German word, bad scan, missing pages, something else, which needs a comment); a comment box.</p>
+    </div>
+  </div>
+
+  <div class="grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="box">
+      <h2><b>05</b>Difficult &amp; exceptional cases</h2>
+      <p class="q">What if evidence is missing, an item fits several categories, or nothing applies?</p>
+      <p class="hint">Consider ambiguity, uncertainty, out-of-scope cases and escalation.</p>
+      <ul>
+        <li><b>No title:</b> plan, reconciliation and rescue plan look the same; so do the four school types. Choose "Can't decide" and tick the possible types, do not guess.</li>
+        <li><b>Misleading sentences:</b> "Dieses Dokument betrifft ..." and "Der Bezugskontakt war ..." do not name the type. A Notfallmedikation row is also in ordinary plans.</li>
+        <li><b>Look-alike layout:</b> the PATIENTENDATEN grid with signatures is in seizure action plans and in some training notes.</li>
+        <li><b>Bad scans, blank or repeated pages:</b> zoom and rotate; they do not change the type.</li>
+        <li><b>Left out:</b> 20 identical pairs with different labels (Kind B, a generator mistake confirmed by Dr. Baez). 172 documents remain.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2><b>06</b>Example archetypes</h2>
+      <p class="q">What examples would teach the boundaries? Note types of cases or invent a short sample.</p>
+      <p class="hint">Typical example · counterexample · borderline / conflicting case.</p>
+      <p><b>Typical:</b> page 1 says "Betreff: Verlaufsbericht", so it is a follow-up letter. An MDT summary differs only in its Betreff line.</p>
+      <p><b>Counterexample:</b> an outpatient follow-up note reads like a letter but has no Betreff and no address box; it starts with VORSTELLUNGSANLASS.</p>
+      <p><b>Borderline:</b> an untitled training note with the grid and a signature looks like a seizure action plan form. We put one into the pilot on purpose.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Version 3, after the pilot and the main round. The changes after the pilot are listed in pilot_to_main_changes.md.</span><span>PAGE 1 · WHAT</span></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="top">
+    <div>
+      <div class="kicker">HUMAN-IN-THE-LOOP MACHINE LEARNING · DELIVERABLE 2</div>
+      <h1>WHO annotates, and HOW?</h1>
+    </div>
+    <div class="right">
+      <div class="kicker">ANNOTATION DESIGN CANVAS · 2 / 2</div>
+      <div class="kicker phase">ENVISION &amp; TEST</div>
+    </div>
+  </div>
+  <p class="sub">Our design for the clinical document type task in Label Studio.</p>
+  <div class="meta">Project <span class="v">Clinical Document Stream Classifier</span> Team <span class="v">Deepti Hegde Mahabaleshwar, Goutam Ravi Dubashi</span><span class="badge">Version 3 · Final, after the main round</span></div>
+
+  <div class="grid" style="grid-template-columns: 0.95fr 1.05fr; align-items: start;">
+    <div style="display: grid; gap: 3.2mm;">
+      <div class="box">
+        <h2><b>07</b>Who should annotate?</h2>
+        <p class="q">Who can perform this judgment? What training is needed?</p>
+        <p><b>Fellow students and friends:</b> trained non-experts, not doctors, mostly without German. In a hospital this sorting is done by documentation staff, because the type depends on form, not medicine.</p>
+        <p><b>Training:</b> a two-page guide with one or two unique clues per type, pictures and a German word list, plus a picture guide on the screen. <b>Pilot:</b> 5 annotators. <b>Main:</b> 3. Answers are stored under codes (P1 to P5, M1 to M3).</p>
+      </div>
+      <div class="box">
+        <h2><b>08</b>Instructions &amp; decision path</h2>
+        <p class="q">What should they check? Which rule resolves hard cases?</p>
+        <ol>
+          <li>Title box or Betreff line on page 1 decides the type.</li>
+          <li>No title: family from the look of the page (medicine tables; child, carer and school fields; running text).</li>
+          <li>Letters: Verlaufsbericht means follow-up letter, MDT summary means MDT summary, no Betreff means outpatient note.</li>
+          <li>Medication or school without a title: use the hints; if two types are still possible, "Can't decide" and tick them.</li>
+          <li>Never decide from a single word in the text.</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h2><b>09</b>Context, bias &amp; responsibility</h2>
+        <p class="q">Which context is needed or risky? What stays private?</p>
+        <p><b>Show:</b> all pages of the one document, with zoom and rotate, and a reminder box on every screen (title decides, all pages, work alone, no guessing, no German needed, two-minute rule, no translators or AI, codes not names, no personal details).</p>
+        <p><b>Hide:</b> dataset label, other answers, position in the bundle. The model's guess appears in the main round only when its confidence is at least 0.6.</p>
+        <p><b>Protect:</b> the data is synthetic. Only the sample is uploaded, and only to the course server. Real data would need pseudonymising first.</p>
+      </div>
+    </div>
+
+    <div style="display: grid; gap: 2.6mm;">
+    <div class="box">
+      <h2><b>10</b>Sketch the annotator's interface</h2>
+      <p class="q">Where are the item, relevant context, guidelines, response controls and exception options?</p>
+      <div class="sketch">
+        <div class="sk-head"><span>CLINICAL DOC TYPE · PILOT</span><span>pilot_02 · Instructions</span></div>
+        <div class="sk-body">
+          <div class="panel">
+            <b>Document pilot_02</b>
+            <span class="pager">&laquo; &lsaquo; &nbsp;1 of 2&nbsp; &rsaquo; &raquo;</span>
+            <div class="docimg"><div>(no title) Wirkstoffgruppe · Arzneimittel · Status</div></div>
+            <div class="tools">Zoom, rotate and move the page with the tool bar next to the image.</div>
+          </div>
+          <div class="panel">
+            <div style="background:#fdf8ee;border:1px solid #d39b3a;border-radius:2px;padding:.6mm 1mm;margin-bottom:.8mm;">Please remember: the title decides; no guessing; work alone ...</div>
+            <div style="margin-bottom:.8mm;">&rsaquo; Picture guide: click to see example clues</div>
+            <b>Step 1: Which family?</b>
+            <div class="opt"><i class="on"></i>Medication</div>
+            <div class="opt"><i></i>School and care &nbsp; <i></i>Letters and visit notes &nbsp; <i></i>None of these</div>
+            <div class="step2">
+              <div style="font-weight:bold;margin-bottom:.5mm;">Step 2: Which type exactly?</div>
+              <div class="opt"><i></i>Medication plan &nbsp; <i></i>Reconciliation &nbsp; <i></i>Rescue plan</div>
+              <div class="opt"><i class="on"></i>Can't decide between types</div>
+              <div class="opt" style="padding-left:2mm;">possible: &#9746; Medication plan &#9746; Reconciliation &#9744; Rescue plan</div>
+            </div>
+            <b style="margin-top:1mm;">How sure are you?</b>
+            <div class="opt"><i></i>Sure &nbsp;&nbsp;<i class="on"></i>Not sure</div>
+            <b style="margin-top:1mm;">Did anything make it hard?</b>
+            <div class="opt">&#9746; No title &nbsp; &#9744; Conflicting clues &nbsp; &#9744; German word ...</div>
+            <div class="btn"><span>Submit</span></div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:2mm;">Step 2 appears only for the chosen family. The main round adds a blue box above step 1 with the model's guess, or "No suggestion available." below confidence 0.6.</p>
+    </div>
+      <div class="box">
+      <h2><b>11</b>Plan the pilot &amp; identify what to test</h2>
+      <div class="one">
+        <div>
+          <h3>Who will try it? Which typical and challenging items will you include?</h3>
+          <p><b>Pilot:</b> 5 documents, 5 annotators, one shared project: 1 titled warm-up, 3 untitled look-alikes, 1 outpatient note.</p>
+          <p><b>Main:</b> 25 documents, 3 annotators, one shared project: titled letters and school documents, untitled school documents a new hint applies to, 2 controls. Model suggestion only when its confidence is at least 0.6.</p>
+        </div>
+        <div>
+          <h3>Which decisions are uncertain? What would you observe or ask?</h3>
+          <p>Do people use "Can't decide" or still guess? Is the word list enough? Do they over-trust the model?</p>
+          <p>We check disagreements, "can't decide" rates, the ticks, comments and time, then revise. Effort: pilot 25 min, main about 75 min.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Pilot and main round done. Results: quality_evaluation.ipynb.</span><span>PAGE 2 · WHO &amp; HOW</span></div>
+</div>
+
+</body>
+</html>

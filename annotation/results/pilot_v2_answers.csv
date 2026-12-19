@@ -1,0 +1,26 @@
+item_id,annotation_id,ls_user_id,annotator,seconds,family,type,candidates,confidence,difficulty
+pilot_01,109,7,P1,63,letters,follow_up_letter,,sure,other
+pilot_02,110,7,P1,20,medication,medication_plan,,sure,language
+pilot_03,111,7,P1,25,school,school_letter_or_care_plan,,not_sure,language
+pilot_04,112,7,P1,21,letters,outpatient_follow_up_note,,sure,language
+pilot_05,113,7,P1,18,school,school_letter_or_care_plan,,not_sure,language
+pilot_01,134,4,P2,494,letters,follow_up_letter,,sure,
+pilot_02,135,4,P2,261,medication,cannot_decide,medication_plan medication_reconciliation,not_sure,no_title
+pilot_03,138,4,P2,338,school,cannot_decide,seizure_action_plan_form training_note,not_sure,
+pilot_04,137,4,P2,136,letters,outpatient_follow_up_note,,sure,conflicting_clues
+pilot_05,136,4,P2,178,school,cannot_decide,seizure_action_plan_form training_note school_letter_or_care_plan care_plan_summary,not_sure,no_title conflicting_clues
+pilot_01,140,2,P3,407,medication,medication_plan,,not_sure,language
+pilot_02,145,2,P3,143,letters,follow_up_letter,,sure,
+pilot_03,144,2,P3,128,cannot_determine,,,sure,no_title
+pilot_04,143,2,P3,222,letters,mdt_summary,,sure,conflicting_clues language
+pilot_05,146,2,P3,14,school,seizure_action_plan_form,,not_sure,
+pilot_01,147,10,P4,220,letters,follow_up_letter,,sure,
+pilot_02,148,10,P4,229,medication,medication_plan,,not_sure,no_title conflicting_clues
+pilot_03,151,10,P4,98,school,cannot_decide,seizure_action_plan_form training_note,not_sure,no_title
+pilot_04,149,10,P4,110,letters,outpatient_follow_up_note,,sure,conflicting_clues
+pilot_05,150,10,P4,144,school,cannot_decide,seizure_action_plan_form training_note,not_sure,
+pilot_01,157,11,P5,29,letters,follow_up_letter,,sure,
+pilot_02,158,11,P5,143,medication,medication_plan,,not_sure,no_title
+pilot_03,153,11,P5,229,school,cannot_decide,seizure_action_plan_form training_note,not_sure,no_title
+pilot_04,159,11,P5,65,letters,outpatient_follow_up_note,,sure,
+pilot_05,156,11,P5,75,school,cannot_decide,seizure_action_plan_form training_note,not_sure,no_title

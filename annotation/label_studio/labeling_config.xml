@@ -1,0 +1,122 @@
+<View style="display: flex; gap: 16px; align-items: flex-start;">
+
+  <!-- Left: the pages of one document. Use the arrows under the image to move between pages. -->
+  <View style="flex: 62%;">
+    <Header value="Document $item_id"/>
+    <Image name="pages" valueList="$pages" zoom="true" zoomControl="true" rotateControl="true"/>
+  </View>
+
+  <!-- Right: reminders, then the questions -->
+  <View style="flex: 38%; position: sticky; top: 0;">
+
+    <!-- Reminders shown on every document (version 2 draft, to be finalised with the team) -->
+    <HyperText name="reminders" value="&lt;div style=&quot;background:#fdf8ee;border:1px solid #d39b3a;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:12px;line-height:1.35;&quot;&gt;&lt;b&gt;Please remember&lt;/b&gt;&lt;ol style=&quot;margin:4px 0 0 18px;padding:0;&quot;&gt;&lt;li&gt;The title box or the Betreff line on page 1 decides the type.&lt;/li&gt;&lt;li&gt;&lt;b&gt;No title? A carer (Betreuungsperson) panel, or no patient data grid, means: not a seizure action plan form.&lt;/b&gt;&lt;/li&gt;&lt;li&gt;Look at all pages before you answer. Decide from the title and the layout, never from one word in the text.&lt;/li&gt;&lt;li&gt;Work on your own, using only the guide (Instructions button, top right).&lt;/li&gt;&lt;li&gt;Not sure or can&#x27;t decide is an allowed, useful answer. Please don&#x27;t guess.&lt;/li&gt;&lt;li&gt;You do not need to know German or medicine; follow the guide.&lt;/li&gt;&lt;li&gt;Stuck for more than 3 minutes? Choose Can't decide and move on.&lt;/li&gt;&lt;li&gt;Do not use Google Translate or AI tools.&lt;/li&gt;&lt;li&gt;Your answers are saved under a code (A1, A2 ...), not your name. You can stop at any time.&lt;/li&gt;&lt;li&gt;The documents are made up. Do not write personal details in comments.&lt;/li&gt;&lt;/ol&gt;&lt;/div&gt;" inline="true"/>
+
+    <Collapse>
+      <Panel value="Picture guide: click to see example clues">
+        <Header value="Title box (this one: Rescue medication plan). If you see one, it decides." size="6"/>
+        <Image name="g_title" value="$g_title" zoom="false" width="100%"/>
+        <Header value="Betreff line (this one: Verlaufsbericht = follow-up letter)." size="6"/>
+        <Image name="g_betreff" value="$g_betreff" zoom="false" width="100%"/>
+        <Header value="Medication family: tables of medicines (Wirkstoffgruppe, Arzneimittel, Status, Bedarfsmedikation)." size="6"/>
+        <Image name="g_med" value="$g_med" zoom="false" width="100%"/>
+        <Header value="School and care family: the big BETREUUNGSPERSON panel (carer, school, emergency contact). Never on a seizure action plan form." size="6"/>
+        <Image name="g_carer" value="$g_carer" zoom="false" width="100%"/>
+        <Header value="PATIENTENDATEN grid: typical of the seizure action plan form, but some training notes have it too." size="6"/>
+        <Image name="g_grid" value="$g_grid" zoom="false" width="100%"/>
+        <Header value="Outpatient follow-up note: no Betreff, starts with capital headings like VORSTELLUNGSANLASS." size="6"/>
+        <Image name="g_outpatient" value="$g_outpatient" zoom="false" width="100%"/>
+      </Panel>
+    </Collapse>
+
+
+    <Header value="Step 1: Which family does this document belong to?"/>
+    <Choices name="family" toName="pages" choice="single-radio" required="true">
+      <Choice value="Medication" alias="medication" hint="Mostly tables of medicines (Wirkstoffgruppe, Arzneimittel, Bedarfsmedikation)"/>
+      <Choice value="School and care" alias="school" hint="A child, carer and school fields, Kontext and Empfehlungen with Ja / Nein boxes"/>
+      <Choice value="Letters and visit notes" alias="letters" hint="Running text from the clinic about a visit, several pages"/>
+      <Choice value="None of these / cannot tell the family" alias="cannot_determine" hint="Unreadable, or it fits none of the three families"/>
+    </Choices>
+
+    <View visibleWhen="choice-selected" whenTagName="family" whenChoiceValue="Letters and visit notes">
+      <Header value="Step 2: Which type exactly?"/>
+      <Choices name="type_letters" toName="pages" choice="single-radio" required="true">
+        <Choice value="Follow-up letter" alias="follow_up_letter" hint="Betreff: Verlaufsbericht"/>
+        <Choice value="MDT summary" alias="mdt_summary" hint="Betreff: MDT summary"/>
+        <Choice value="Outpatient follow-up note" alias="outpatient_follow_up_note" hint="No Betreff and no Empfaenger box; headings VORSTELLUNGSANLASS, ZWISCHENANAMNESE"/>
+        <Choice value="Can't decide between types" alias="cannot_decide" hint="Two or more types are possible; tick them below"/>
+      </Choices>
+      <View visibleWhen="choice-selected" whenTagName="type_letters" whenChoiceValue="Can't decide between types">
+        <Header value="Which types are possible? (tick two or more)" size="6"/>
+        <Choices name="candidates_letters" toName="pages" choice="multiple" required="true">
+          <Choice value="Follow-up letter" alias="follow_up_letter"/>
+          <Choice value="MDT summary" alias="mdt_summary"/>
+          <Choice value="Outpatient follow-up note" alias="outpatient_follow_up_note"/>
+        </Choices>
+      </View>
+    </View>
+
+    <View visibleWhen="choice-selected" whenTagName="family" whenChoiceValue="Medication">
+      <Header value="Step 2: Which type exactly?"/>
+      <Choices name="type_medication" toName="pages" choice="single-radio" required="true">
+        <Choice value="Medication plan" alias="medication_plan" hint="Title Medikationsplan"/>
+        <Choice value="Medication reconciliation" alias="medication_reconciliation" hint="Title Medication reconciliation"/>
+        <Choice value="Rescue medication plan" alias="rescue_medication_plan" hint="Title Rescue medication plan"/>
+        <Choice value="Can't decide between types" alias="cannot_decide" hint="Typical when there is no title; tick the possible types below"/>
+      </Choices>
+      <View visibleWhen="choice-selected" whenTagName="type_medication" whenChoiceValue="Can't decide between types">
+        <Header value="Which types are possible? (tick two or more)" size="6"/>
+        <Choices name="candidates_medication" toName="pages" choice="multiple" required="true">
+          <Choice value="Medication plan" alias="medication_plan"/>
+          <Choice value="Medication reconciliation" alias="medication_reconciliation"/>
+          <Choice value="Rescue medication plan" alias="rescue_medication_plan"/>
+        </Choices>
+      </View>
+    </View>
+
+    <View visibleWhen="choice-selected" whenTagName="family" whenChoiceValue="School and care">
+      <Header value="Step 2: Which type exactly?"/>
+      <Choices name="type_school" toName="pages" choice="single-radio" required="true">
+        <Choice value="Seizure action plan form" alias="seizure_action_plan_form" hint="Title Seizure action plan form; a form with PATIENTENDATEN boxes and Unterschrift"/>
+        <Choice value="Training note" alias="training_note" hint="Title Training note"/>
+        <Choice value="School letter or care plan" alias="school_letter_or_care_plan" hint="Title Schul- und Betreuungsplan or Betreuungsplan"/>
+        <Choice value="Care plan summary" alias="care_plan_summary" hint="Title Care plan summary"/>
+        <Choice value="Can't decide between types" alias="cannot_decide" hint="Typical when there is no title; tick the possible types below"/>
+      </Choices>
+      <View visibleWhen="choice-selected" whenTagName="type_school" whenChoiceValue="Can't decide between types">
+        <Header value="Which types are possible? (tick two or more)" size="6"/>
+        <Choices name="candidates_school" toName="pages" choice="multiple" required="true">
+          <Choice value="Seizure action plan form" alias="seizure_action_plan_form"/>
+          <Choice value="Training note" alias="training_note"/>
+          <Choice value="School letter or care plan" alias="school_letter_or_care_plan"/>
+          <Choice value="Care plan summary" alias="care_plan_summary"/>
+        </Choices>
+      </View>
+    </View>
+
+    <Header value="How sure are you?"/>
+    <Choices name="confidence" toName="pages" choice="single-radio" required="true" showInline="true">
+      <Choice value="Sure" alias="sure"/>
+      <Choice value="Not sure" alias="not_sure"/>
+    </Choices>
+
+    <Header value="Did anything make it hard? (optional, tick all that apply)"/>
+    <Choices name="difficulty" toName="pages" choice="multiple">
+      <Choice value="Nothing, it was easy" alias="nothing"/>
+      <Choice value="No title or Betreff line on page 1" alias="no_title"/>
+      <Choice value="Two clues point to different types" alias="conflicting_clues"/>
+      <Choice value="A German word I did not understand" alias="language"/>
+      <Choice value="Bad scan or unreadable page" alias="unreadable"/>
+      <Choice value="Pages seem missing or mixed with another document" alias="pages_problem"/>
+      <Choice value="Something else (please write a comment)" alias="other"/>
+    </Choices>
+
+    <Header value="Comment (optional): what made it hard, or which word or clue confused you?"/>
+    <TextArea name="comment" toName="pages" rows="2" maxSubmissions="1" editable="true"/>
+
+    <View visibleWhen="choice-selected" whenTagName="difficulty" whenChoiceValue="Something else (please write a comment)">
+      <Header value="You ticked Something else: please describe it (required)" size="6"/>
+      <TextArea name="comment_other" toName="pages" rows="2" maxSubmissions="1" editable="true" required="true"/>
+    </View>
+  </View>
+</View>

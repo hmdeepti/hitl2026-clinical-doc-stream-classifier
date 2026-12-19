@@ -1,0 +1,141 @@
+<style>
+  
+  * { box-sizing: border-box; }
+  .lsguide { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #1f2d3d; font-size: 8.6pt; line-height: 1.36; }
+  .page { position: relative; padding: 4px 0 18px; }
+  .page:last-child { page-break-after: auto; }
+  .kicker { font-size: 7.5pt; letter-spacing: .1em; font-weight: bold; color: #1d4f63; }
+  h1 { font-size: 16pt; margin: 1mm 0 1mm; }
+  h2 { font-size: 11pt; margin: 4mm 0 1.5mm; color: #1d4f63; }
+  h3 { font-size: 9.6pt; margin: 0 0 1mm; }
+  p { margin: 0 0 1.4mm; }
+  .lead { color: #3d5466; margin-bottom: 3mm; }
+  .box { border: 1px solid #8fb0c2; border-radius: 6px; padding: 2.5mm 3.5mm; margin-bottom: 2.5mm; }
+  .gold { border: 2px solid #1d4f63; background: #f3f8fa; }
+  .warn { border-color: #d39b3a; background: #fdf8ee; }
+  ol, ul { margin: 0 0 1mm; padding-left: 5mm; }
+  li { margin-bottom: .5mm; }
+  .row { display: grid; gap: 3mm; }
+  img { display: block; max-width: 100%; border: 1px solid #c9d6de; border-radius: 3px; }
+  .cap { font-size: 7pt; color: #6b7f8e; margin-top: .6mm; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border-top: 1px solid #dbe5ec; padding: 1.1mm 1.6mm; vertical-align: top; text-align: left; }
+  th { font-size: 7.6pt; color: #3d5466; border-top: none; }
+  .gl td { font-size: 7.9pt; padding: .6mm 1.6mm; }
+  .gl td:nth-child(odd) { font-weight: bold; white-space: nowrap; }
+  .fam { border-left: 4px solid #1d4f63; }
+  .type td:first-child { width: 33mm; font-weight: bold; }
+  .notitle { background: #fdf8ee; }
+  .de { font-weight: bold; color: #1d4f63; }
+  .foot { position: static; margin-top: 4px; left: 12mm; right: 12mm; bottom: 5mm; display: flex; justify-content: space-between; font-size: 7pt; color: #6b7f8e; }
+</style><div class="lsguide">
+
+<div class="page">
+  <div class="kicker">HITL DELIVERABLE 2 · ANNOTATION GUIDE · PAGE 1 OF 2</div>
+  <h1>What kind of clinical document is this?</h1>
+  <p class="lead">You will see documents from a patient's hospital file. All of them come from three families that even our computer model mixes up. You do not need medical knowledge and you do not need to speak German: this guide tells you exactly which words to look for. The documents are made up; there are no real patients. Please read this once (about 5 minutes) and keep it open while you work.</p>
+
+  <p style="background:#eef5f8;padding:4px 8px;border-radius:4px;">The same guide with example pictures is in our repository: annotation/annotation_guidelines.pdf. The short reminders on the right of the labelling screen repeat the most important rules.</p><div class="box">
+    <h3>What you do for each document</h3>
+    <ol>
+      <li>Look at all pages (use the arrows under the image). Most of the answer is on page 1.</li>
+      <li>Choose the <b>family</b>: Medication, School and care, or Letters and visit notes.</li>
+      <li>Choose the <b>exact type</b> inside that family (page 2 of this guide).</li>
+      <li>Say whether you are <b>Sure</b> or <b>Not sure</b>. If two or more types are possible, choose <b>Can't decide between types</b> instead of guessing. Tick what made it hard and add a short comment if needed.</li>
+    </ol>
+  </div>
+
+  <div class="box gold">
+    <h3>The golden rule: the title decides</h3>
+    <p>Look at the top of page 1 first. Many documents carry a <b>title box</b> or a <b>"Betreff:"</b> line (Betreff means "subject"). If it names the type, that is your answer, whatever the rest of the document says. Only if there is no title, use the other clues in this guide.</p>
+
+  </div>
+
+  <div class="box warn">
+    <h3>Three traps that fool beginners</h3>
+    <ul>
+      <li>The sentence <span class="de">"Dieses Dokument betrifft ..."</span> describes the patient's situation, not the type of document. "School safety and seizure action planning" can stand in a letter or in any school document.</li>
+      <li>The sentence <span class="de">"Der Bezugskontakt war ..."</span> names an event (for example "care plan finalized"). It does not make the document a care plan.</li>
+      <li>An emergency medicine row (<span class="de">Notfallmedikation, Rescue plan</span>) appears in ordinary medication plans too. It does not make the document a rescue medication plan.</li>
+    </ul>
+  </div>
+
+  <h2>Step 1: Which family?</h2>
+  <table>
+    <tr><th style="width:34mm">Family</th><th>What you see</th></tr>
+    <tr>
+      <td class="fam"><b>Medication</b></td>
+      <td>Most of the page is <b>tables of medicines</b> with the columns <span class="de">Wirkstoffgruppe</span> (drug group), <span class="de">Arzneimittel</span> (medicine), <span class="de">Status</span> and <span class="de">Bedarfsmedikation</span> (only when needed). A heading <span class="de">Änderungen der Medikation</span> (changes to the medication). Short, usually 2 pages.</td>
+    </tr>
+    <tr>
+      <td class="fam"><b>School and care</b></td>
+      <td>About a <b>child</b> (<span class="de">Gruppe: Pädiatrisch</span>) and the people around the child: <span class="de">Betreuungsperson</span> (carer), <span class="de">Schule / Einrichtung</span> (school or day care), <span class="de">Notfallkontakt</span> (emergency contact). Sections <span class="de">Kontext</span> and <span class="de">Empfehlungen</span> (recommendations) with <b>Ja / Nein tick boxes</b>. 1 to 3 pages.</td>
+    </tr>
+    <tr>
+      <td class="fam"><b>Letters and visit notes</b></td>
+      <td><b>Running text</b> from the neurology clinic about a visit, in numbered or capital-letter sections. No tick boxes; medicines are only mentioned inside the text. Longer, usually 3 to 10 pages.</td>
+    </tr>
+  </table>
+
+  <h2>German words you will meet</h2>
+  <table class="gl">
+    <tr><td>Betreff</td><td>subject line of a letter</td><td>Empfänger</td><td>recipient (address box of a letter)</td></tr>
+    <tr><td>Verlaufsbericht</td><td>progress report (follow-up letter)</td><td>Medikationsplan</td><td>medication plan</td></tr>
+    <tr><td>Patientendaten</td><td>patient details</td><td>Unterschrift</td><td>signature</td></tr>
+    <tr><td>Verantwortliche Person</td><td>responsible person</td><td>Beziehung / Bezugsperson</td><td>relationship / main contact person</td></tr>
+    <tr><td>Vorstellungsanlass</td><td>reason for the visit</td><td>Zwischenanamnese</td><td>what happened since the last visit</td></tr>
+    <tr><td>Anfallskontrolle</td><td>seizure control</td><td>Gesamtbeurteilung</td><td>overall assessment</td></tr>
+    <tr><td>Befund / Befunde</td><td>result(s) of a test</td><td>Versorgungspfad</td><td>care setting (Ambulant = outpatient, Stationär = inpatient)</td></tr>
+  </table>
+
+  <div class="foot"><span>If you cannot even tell the family, or the page is unreadable, choose "None of these / cannot tell the family".</span><span>Page 1 of 2</span></div>
+</div>
+
+<div class="page">
+  <div class="kicker">HITL DELIVERABLE 2 · ANNOTATION GUIDE · PAGE 2 OF 2</div>
+  <h1>Step 2: Which exact type?</h1>
+  <p class="lead">Inside each family the documents look very similar. The table says what makes each type unique. The yellow rows tell you what to do when the title is missing.</p>
+
+  <h2>Letters and visit notes</h2>
+  <table class="type">
+    <tr><td>Follow-up letter</td><td><span class="de">Betreff: Verlaufsbericht</span> (progress report). An address box <span class="de">Empfänger: An die weiterbehandelnde Stelle</span> (to the doctor who continues the treatment). Sections such as <span class="de">Anlass der Verlaufskontrolle</span>, <span class="de">Verlauf seit dem letzten Kontakt</span>, <span class="de">Diagnostische Befunde</span>, <span class="de">Medikationsanpassung</span>.</td></tr>
+    <tr><td>MDT summary</td><td><span class="de">Betreff: MDT summary</span>. MDT means a meeting where a team of specialists discussed the patient. Apart from the Betreff line it looks just like a follow-up letter, so <b>only the Betreff line separates the two</b>.</td></tr>
+    <tr><td>Outpatient follow-up note</td><td><b>No Betreff line and no Empfänger box</b>, because it is the doctor's own note from a clinic visit, not a letter to someone. Capital-letter headings <span class="de">VORSTELLUNGSANLASS</span>, <span class="de">ZWISCHENANAMNESE</span>, <span class="de">AKTUELLE ANFALLSKONTROLLE</span>, <span class="de">VERTRÄGLICHKEIT DER MEDIKATION</span> (how well the medicine is tolerated), <span class="de">GESAMTBEURTEILUNG</span>. A header <span class="de">Versorgungspfad: Stationär</span> or a hospital stay in the history does not make it a discharge letter.</td></tr>
+  </table>
+
+  <h2>Medication</h2>
+  <table class="type">
+    <tr><td>Medication plan</td><td>Title <span class="de">Medikationsplan</span>. The list of medicines the patient should take.</td></tr>
+    <tr><td>Medication reconciliation</td><td>Title <span class="de">Medication reconciliation</span>. A check of the medicine list against what the patient really takes, for example when they are admitted to hospital.</td></tr>
+    <tr><td>Rescue medication plan</td><td>Title <span class="de">Rescue medication plan</span>. What to give if a long seizure happens.</td></tr>
+    <tr class="notitle"><td>No title?</td><td>Without a title these three look exactly the same: same tables, same headings, often the same emergency medicine row. Nothing on the page can tell them apart. Do not guess: choose <b>Can't decide between types</b> and tick the types that are possible. This tells us more than a wrong guess would.</td></tr>
+  </table>
+
+  <h2>School and care</h2>
+  <table class="type">
+    <tr><td>Seizure action plan form</td><td>Title <span class="de">Seizure action plan form</span>. A <b>form to fill in and sign</b>: a grid of boxes under <span class="de">PATIENTENDATEN</span>, and often fields for <span class="de">Unterschrift</span> (signature) and <span class="de">Datum</span> (date).</td></tr>
+    <tr><td>Training note</td><td>Title <span class="de">Training note</span>. Notes from teaching the carers or the school what to do during a seizure.</td></tr>
+    <tr><td>School letter or care plan</td><td>Title <span class="de">Schul- und Betreuungsplan</span> or <span class="de">Betreuungsplan</span> (school and care plan).</td></tr>
+    <tr><td>Care plan summary</td><td>Title <span class="de">Care plan summary</span>.</td></tr>
+    <tr class="notitle"><td>No title?</td><td>The body text is the same for all four.
+      <div style="margin-top:1mm;border:1.5px solid #b5651d;padding:1mm 2mm;"><b>When there is no title, check two things (found in the pilot and our data analysis):<br>1. A large BETREUUNGSPERSON (carer) panel (a box on the right of page 1 with Verantwortliche Person, Beziehung, Schule / Einrichtung, Notfallkontakt) means: NOT a seizure action plan form.<br>2. NO patient data grid (PATIENTENDATEN box) means: NOT a seizure action plan form.</b><br>These clues only rule out the seizure action plan form. They do not tell you which of the other types it is, so tick the ones that are still possible under <b>Can't decide between types</b>. A grid with signatures and no carer panel can be a seizure action plan form or a training note.</div></td></tr>
+  </table>
+
+  <div class="box" style="margin-top:3mm;">
+    <h3>Quick checklist</h3>
+    <ol>
+      <li>Is there a title box or a Betreff line on page 1? Then it decides. Done.</li>
+      <li>No title: decide the family from the picture of the page (tables of medicines, child and carer fields, or running text).</li>
+      <li>Letters and visit notes: Betreff line present means a letter (Verlaufsbericht or MDT summary); no Betreff and no Empfänger means an outpatient follow-up note.</li>
+      <li>Medication or School and care without a title: follow the yellow row. If two or more types are still possible, choose <b>Can't decide between types</b>. Never toss a coin.</li>
+      <li>Anything odd (no title, conflicting clues, a German word, a bad scan, missing pages)? Tick it under "Did anything make it hard?" and add a short comment.</li>
+      <li>Special cases: a blank page, or a page that appears twice inside the document, does not change the type; ignore it. Sideways or small text: use the rotate and zoom buttons under the image. Never decide from a single word in the text.</li>
+      <li>Work on your own and do not discuss documents with other annotators until everyone is finished. There is no time limit; about two minutes per document is normal.</li>
+    </ol>
+  </div>
+
+
+  <div class="foot"><span></span><span>Page 2 of 2</span></div>
+</div>
+
+</div>

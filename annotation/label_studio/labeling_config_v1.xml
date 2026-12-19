@@ -1,0 +1,87 @@
+<View style="display: flex; gap: 16px; align-items: flex-start;">
+
+  <!-- Left: the pages of one document. Use the arrows under the image to move between pages. -->
+  <View style="flex: 65%;">
+    <Header value="Document $item_id"/>
+    <Image name="pages" valueList="$pages" zoom="true" zoomControl="true"/>
+  </View>
+
+  <!-- Right: the questions -->
+  <View style="flex: 35%; position: sticky; top: 0;">
+
+    <Header value="Step 1: Which group does this document belong to?"/>
+    <Choices name="doc_group" toName="pages" choice="single-radio" required="true">
+      <Choice value="Test results" alias="test_results" hint="EEG, video EEG, MRI, CT or lab result (Befund)"/>
+      <Choice value="Visit notes" alias="visit_notes" hint="Emergency, outpatient, neurology or metabolic consult note"/>
+      <Choice value="Letters" alias="letters" hint="Letters with a subject line (Betreff)"/>
+      <Choice value="Medication" alias="medication" hint="Documents that are mainly about medicines"/>
+      <Choice value="School and care" alias="school_care" hint="Documents for school, caregivers or a care plan"/>
+    </Choices>
+
+    <View visibleWhen="choice-selected" whenTagName="doc_group" whenChoiceValue="Test results">
+      <Header value="Step 2: Which type exactly?"/>
+      <Choices name="type_test_results" toName="pages" choice="single-radio" required="true">
+        <Choice value="EEG report" alias="eeg_report" hint="Title EEG-Befund, or 'routine eeg capture' / 'urgent eeg'"/>
+        <Choice value="Video EEG monitoring report" alias="video_eeg_monitoring_report" hint="Video-EEG as the title, or 'video eeg monitoring'"/>
+        <Choice value="MRI brain report" alias="mri_brain_report" hint="Title MRT-Befund"/>
+        <Choice value="CT head report" alias="ct_head_report" hint="Title CT-Befund"/>
+        <Choice value="Lab results report" alias="lab_results_report" hint="Title Laborbefund"/>
+        <Choice value="Cannot determine" alias="cannot_determine"/>
+      </Choices>
+    </View>
+
+    <View visibleWhen="choice-selected" whenTagName="doc_group" whenChoiceValue="Visit notes">
+      <Header value="Step 2: Which type exactly?"/>
+      <Choices name="type_visit_notes" toName="pages" choice="single-radio" required="true">
+        <Choice value="Emergency department note" alias="ed_note" hint="Headings Anamnese des Ereignisses, Akutbeurteilung, Sofortmassnahmen"/>
+        <Choice value="Outpatient follow-up note" alias="outpatient_follow_up_note" hint="'Bezugskontakt war outpatient follow up / review', no Betreff line"/>
+        <Choice value="Neurology consult note" alias="neurology_consult_note" hint="Heading Konsilanlass, 'inpatient admission'"/>
+        <Choice value="Metabolic consult note" alias="metabolic_consult_note" hint="Consult about Stoffwechsel (metabolism)"/>
+        <Choice value="Cannot determine" alias="cannot_determine"/>
+      </Choices>
+    </View>
+
+    <View visibleWhen="choice-selected" whenTagName="doc_group" whenChoiceValue="Letters">
+      <Header value="Step 2: Which type exactly?"/>
+      <Choices name="type_letters" toName="pages" choice="single-radio" required="true">
+        <Choice value="Discharge summary" alias="discharge_summary" hint="Betreff: Entlassungsbericht"/>
+        <Choice value="Follow-up letter" alias="follow_up_letter" hint="Betreff: Verlaufsbericht"/>
+        <Choice value="MDT summary" alias="mdt_summary" hint="Betreff: MDT summary"/>
+        <Choice value="Transition letter" alias="transition_letter" hint="Betreff: Transitionsbericht"/>
+        <Choice value="Specialist medication review letter" alias="specialist_medication_review_letter" hint="Betreff: Fachaerztliche Medikationsbeurteilung"/>
+        <Choice value="Cannot determine" alias="cannot_determine"/>
+      </Choices>
+    </View>
+
+    <View visibleWhen="choice-selected" whenTagName="doc_group" whenChoiceValue="Medication">
+      <Header value="Step 2: Which type exactly?"/>
+      <Choices name="type_medication" toName="pages" choice="single-radio" required="true">
+        <Choice value="Medication plan" alias="medication_plan" hint="List of current medicines"/>
+        <Choice value="Medication reconciliation" alias="medication_reconciliation" hint="Comparison of medicines, for example at admission or discharge"/>
+        <Choice value="Rescue medication plan" alias="rescue_medication_plan" hint="Title Rescue medication plan"/>
+        <Choice value="Pharmacist consult note" alias="pharmacist_consult_note" hint="Note written by a pharmacist"/>
+        <Choice value="Cannot determine" alias="cannot_determine"/>
+      </Choices>
+    </View>
+
+    <View visibleWhen="choice-selected" whenTagName="doc_group" whenChoiceValue="School and care">
+      <Header value="Step 2: Which type exactly?"/>
+      <Choices name="type_school_care" toName="pages" choice="single-radio" required="true">
+        <Choice value="School letter or care plan" alias="school_letter_or_care_plan" hint="Title Schul- und Betreuungsplan"/>
+        <Choice value="Seizure action plan form" alias="seizure_action_plan_form" hint="Title seizure action plan, or a signature field (Unterschrift) with recommendations"/>
+        <Choice value="Training note" alias="training_note" hint="Instructions for caregivers on what to do"/>
+        <Choice value="Care plan summary" alias="care_plan_summary" hint="Short summary of the care plan"/>
+        <Choice value="Cannot determine" alias="cannot_determine"/>
+      </Choices>
+    </View>
+
+    <Header value="How sure are you?"/>
+    <Choices name="confidence" toName="pages" choice="single-radio" required="true" showInline="true">
+      <Choice value="Sure" alias="sure"/>
+      <Choice value="Not sure" alias="not_sure"/>
+    </Choices>
+
+    <Header value="Comment (optional): what made it hard?"/>
+    <TextArea name="comment" toName="pages" rows="2" maxSubmissions="1" editable="true"/>
+  </View>
+</View>

@@ -6,7 +6,23 @@
 
 A hospital receives scanned and digital PDF bundles: one bundle per patient, many clinical documents back to back, in German and English. The system (1) splits a bundle into its documents, (2) assigns each document one of 22 types, and (3) sends to a human what the model cannot decide reliably. The project studies where human effort is worth most: in labelling (active learning), in reviewing (triage), and in resolving label conflicts.
 
-## For the reviewer: where to look
+## Deliverable 2: Human annotation and quality evaluation
+
+| What | Where |
+|---|---|
+| **Annotation specification** (goal, unit, labels, decision rules, exceptions, examples) | [`annotation/annotation_specification.md`](annotation/annotation_specification.md), with the [Annotation Design Canvas](annotation/annotation_design_canvas.pdf) |
+| **Annotation guide** given to the annotators | [`annotation/annotation_guidelines.pdf`](annotation/annotation_guidelines.pdf) |
+| **Quality evaluation notebook** (committed with outputs) | [`annotation/quality_evaluation.ipynb`](annotation/quality_evaluation.ipynb) |
+| **Label Studio projects** | Pilot: https://labelstudio.marcosbaez.com/projects/32/ and main round: https://labelstudio.marcosbaez.com/projects/34/ |
+| Label Studio interface and instructions | [`annotation/label_studio/`](annotation/label_studio/) (`labeling_config_assisted.xml` is the main round, `instructions.html` the instructions) |
+| **Collected annotations** (exported from Label Studio) | [`annotation/results/main_answers.csv`](annotation/results/main_answers.csv) (25 documents x 3 annotators) and [`annotation/results/pilot_v2_answers.csv`](annotation/results/pilot_v2_answers.csv) (5 documents x 5 annotators) |
+| Annotation sample and reference labels | [`annotation/sample/`](annotation/sample/) |
+| Pilot and what we changed for the main round | [`annotation/pilot_to_main_changes.md`](annotation/pilot_to_main_changes.md), [`annotation/analysis_plan.md`](annotation/analysis_plan.md) |
+| Optional part: model-assisted annotation | [`annotation/model_assisted_annotation.md`](annotation/model_assisted_annotation.md) and section 8 of the notebook |
+
+Key results of the main round: family right in 75 of 75 answers; titled documents 48 of 51 right; Fleiss kappa 0.87 on the type (pilot 0.29); all 47 "Sure" answers right; majority vote labels 16 of 25 documents, all correctly, and sends the 9 untitled or unclear ones to an expert. The notebook is rebuilt with `python scripts/build_quality_notebook.py` and run with `jupyter nbconvert --to notebook --execute --inplace annotation/quality_evaluation.ipynb`.
+
+## For the reviewer: where to look (Deliverable 1)
 
 There are **two notebooks to read**. Both are committed **with all outputs**, so nothing has to be run.
 
